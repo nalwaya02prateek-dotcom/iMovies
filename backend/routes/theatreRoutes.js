@@ -1,0 +1,19 @@
+
+const express = require("express");
+const router = express.Router();
+
+const {
+  addTheatre,
+  getTheatres,
+  updateTheatre,
+  deleteTheatre,
+} = require("../controllers/theatreController");
+
+const { protect, adminOnly } = require("../middleware/authMiddleware");
+
+router.get("/", getTheatres);
+router.post("/", protect, adminOnly, addTheatre);
+router.put("/:id", protect, adminOnly, updateTheatre);
+router.delete("/:id", protect, adminOnly, deleteTheatre);
+
+module.exports = router;
